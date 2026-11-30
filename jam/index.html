@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הצטרפות ל-Jam · שירונוש</title>
+<meta property="og:title" content="בואו ל-Jam בשירונוש 🎵">
+<meta property="og:description" content="לחצו כדי להצטרף להאזנה המשותפת">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 110%, #0f4a2e, #050505 70%); color: #fff;
+         font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; display: flex; align-items: center; justify-content: center; }
+  main { max-width: 420px; width: 100%; padding: 24px 16px; text-align: center; box-sizing: border-box; }
+  h1 { font-size: 28px; margin: 12px 0 4px; }
+  p { color: #b3b3b3; line-height: 1.6; }
+  .code { font-size: 44px; font-weight: 900; letter-spacing: 6px; direction: ltr; margin: 16px 0; color: #2ee584; }
+  a.btn { display: block; background: #2ee584; color: #000; font-weight: 800; font-size: 18px; padding: 16px; border-radius: 999px;
+          text-decoration: none; margin: 20px 0 12px; }
+  ol { text-align: right; color: #b3b3b3; line-height: 1.8; padding-right: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <svg width="88" height="88" viewBox="18 18 72 72" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="22" x2="0" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8BFFC1"/><stop offset="1" stop-color="#12B76A"/></linearGradient></defs>
+    <rect x="18" y="18" width="72" height="72" rx="17" fill="#0b0b0b"/>
+    <g transform="translate(0,6.25) translate(54,47.75) scale(.78) translate(-54,-47.75)">
+      <path d="M32,40 L32,57 C32,70 41,76 54,76 C67,76 76,70 76,57 L76,30 M54,76 L54,46" stroke="url(#g)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <g fill="#8BFFC1"><circle cx="32" cy="30" r="5.5"/><circle cx="54" cy="35" r="5.5"/><circle cx="76" cy="20" r="5.5"/></g>
+    </g>
+  </svg>
+  <h1>הוזמנת ל-Jam 🎵</h1>
+  <p>האזנה משותפת בשירונוש</p>
+  <div class="code" id="code">------</div>
+  <a class="btn" id="open" href="#">פתיחה בשירונוש</a>
+  <p>אם הכפתור לא עובד:</p>
+  <ol>
+    <li>פותחים את האפליקציה <b>שירונוש</b></li>
+    <li>לוחצים על 👥 <b>Jam</b> ← <b>הצטרפות</b></li>
+    <li>מקלידים את הקוד שלמעלה</li>
+  </ol>
+  <p>עוד אין לך את האפליקציה? בקשו את קובץ ההתקנה ממי ששלח את ההזמנה.</p>
+</main>
+<script>
+  // the 6-digit code from ?c=123456
+  var code = (new URLSearchParams(location.search).get('c') || '').replace(/\D/g, '').slice(0, 6);
+  document.getElementById('code').textContent = code || '------';
+  // Android Chrome: opens the app directly with the code
+  document.getElementById('open').href =
+    'intent://jam/' + code + '#Intent;scheme=shironush;package=com.elad.shironush;end';
+</script>
+</body>
+</html>

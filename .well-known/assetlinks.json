@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.elad.shironush",
+      "sha256_cert_fingerprints": [
+        "3F:7E:98:38:DD:47:74:84:58:C4:57:3C:02:B7:B0:C7:8C:A5:A4:74:70:6D:10:F1:55:FA:67:BD:96:E9:78:02"
+      ]
+    }
+  }
+]

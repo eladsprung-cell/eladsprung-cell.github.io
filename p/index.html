@@ -23,6 +23,7 @@
   <h1>שיתפו איתך פלייליסט</h1>
   <p id="role">בשירונוש</p>
   <a class="btn" id="open" href="#">פתיחה בשירונוש</a>
+  <a class="btn" id="web" href="#" style="background:#fff">באייפון: פתיחה בגרסת האתר</a>
   <p>הפלייליסט יתווסף לספרייה שלך באפליקציה.</p>
   <p>עוד אין לך את האפליקציה? בקשו את קובץ ההתקנה ממי ששלח את הקישור.</p>
 </main>
@@ -32,6 +33,7 @@
   var t = (q.get('t') || '').replace(/[^A-Za-z0-9]/g, '');
   var r = q.get('r') === 'edit' ? 'edit' : 'view';
   document.getElementById('role').textContent = r === 'edit' ? 'אפשר להאזין וגם לערוך (פלייליסט שיתופי)' : 'אפשר להאזין';
+  document.getElementById('web').href = '/app/#join=' + id + ',' + t + ',' + r;
   document.getElementById('open').href =
     'intent://playlist?id=' + id + '&t=' + t + '&r=' + r + '#Intent;scheme=shironush;package=com.elad.shironush;end';
 </script>

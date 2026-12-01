@@ -86,7 +86,9 @@ function coverDataUrl(c) {
 
 // ------------------------------------------------------------------ player (queue, shuffle, repeat)
 // queue items: { id, manual }  –  manual = added with "play next" / "add to queue" (plays first)
-let P = JSON.parse(localStorage.getItem('player') || 'null') || { queue: [], qi: 0, original: [], shuffle: false, repeat: 'off', pos: 0 };
+let P = JSON.parse(localStorage.getItem('player') || 'null') || { queue: [], qi: 0, original: [], shuffle: false, repeat: 'all', pos: 0 };
+// the music never stops at the end of the queue: it loops ("all"), or repeats one song ("one")
+if (P.repeat !== 'one') P.repeat = 'all';
 const cur = () => S.songs[P.queue[P.qi]?.id];
 const savePlayer = () => { P.pos = audio.currentTime || 0; localStorage.setItem('player', JSON.stringify(P)); };
 
@@ -114,7 +116,7 @@ function load(i, autoplay) {
 
 function next() {
   if (P.qi + 1 < P.queue.length) load(P.qi + 1, true);
-  else if (P.repeat === 'all' && P.queue.length) { if (P.shuffle) setShuffle(true, false); load(0, true); }
+  else if (P.queue.length) { if (P.shuffle) setShuffle(true, false); load(0, true); }   // loop: start again (new order when shuffling)
 }
 function prev() {
   if (audio.currentTime > 3 || P.qi === 0) { audio.currentTime = 0; return; }
@@ -444,7 +446,7 @@ function renderMini() {
   const nav = (r, i, t) => `<button class="${tab === r || (r === 'home' && !['search', 'library', 'me'].includes(tab)) ? 'on' : ''}" data-go="#/${r}"><span class="i">${i}</span>${t}</button>`;
   b.innerHTML = (s ? `<div class="mini" data-action="open-now">${songCover(s, 42, 4)}
       <div class="meta"><div class="t">${esc(s.name)}</div><div class="s">${esc(sub(s))}</div></div>
-      <div class="ctrls"><button class="iconbtn" data-action="prev">⏮</button><button class="iconbtn" data-action="toggle">${audio.paused ? '▶' : '⏸'}</button><button class="iconbtn" data-action="next" ${P.qi + 1 < P.queue.length ? '' : 'disabled'}>⏭</button></div>
+      <div class="ctrls"><button class="iconbtn" data-action="prev">⏮</button><button class="iconbtn" data-action="toggle">${audio.paused ? '▶' : '⏸'}</button><button class="iconbtn" data-action="next" ${P.queue.length ? '' : 'disabled'}>⏭</button></div>
       <div class="bar"><i id="mini-bar"></i></div></div>` : '')
     + `<nav>${nav('home', '⌂', 'בית')}${nav('search', '⌕', 'חיפוש')}${nav('library', '▤', 'הספרייה')}${nav('me', '☺', 'אני')}</nav>`;
   updateProgress();
@@ -471,7 +473,7 @@ function renderOverlays() {
       <div class="seek"><input id="seek" type="range" min="0" max="1000" value="0"><div class="times"><span id="t1"></span><span id="t2"></span></div></div>
       <div class="big-ctrls"><button class="iconbtn ${P.shuffle ? 'on' : ''}" data-action="shuffle" aria-label="ערבוב"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button><button class="iconbtn" data-action="prev">⏮</button>
         <button class="play" data-action="toggle">${audio.paused ? '▶' : '⏸'}</button><button class="iconbtn" data-action="next">⏭</button>
-        <button class="iconbtn ${P.repeat !== 'off' ? 'on' : ''}" data-action="repeat" aria-label="חזרה">${P.repeat === 'one' ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>' : '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>'}</button></div>
+        <button class="iconbtn ${P.repeat === 'one' ? 'on' : ''}" data-action="repeat" aria-label="${P.repeat === 'one' ? 'חזרה על שיר אחד' : 'התור מתחיל מחדש בסוף'}">${P.repeat === 'one' ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>' : '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>'}</button></div>
       <div style="display:flex;justify-content:center;gap:8px"><button class="pill" data-like="${esc(s.id)}">${S.likes.has(s.id) ? '♥' : '♡'}</button>
         <button class="pill" data-action="open-queue">התור</button></div>
       <h2>מילים</h2>${lyricsHtml(s.lyrics)}</div>`;
@@ -549,7 +551,7 @@ document.addEventListener('click', (e) => {
     else if (a === 'next') next();
     else if (a === 'prev') prev();
     else if (a === 'shuffle') setShuffle(!P.shuffle);
-    else if (a === 'repeat') { P.repeat = P.repeat === 'off' ? 'all' : P.repeat === 'all' ? 'one' : 'off'; savePlayer(); renderOverlays(); }
+    else if (a === 'repeat') { P.repeat = P.repeat === 'one' ? 'all' : 'one'; savePlayer(); renderOverlays(); }
     else if (a === 'shuffle-list') playList(listOf(el.dataset.key).songs, 0, true);
     else if (a === 'open-now') { S.nowOpen = true; renderOverlays(); }
     else if (a === 'close-now') { S.nowOpen = false; renderOverlays(); }

@@ -1,6 +1,6 @@
 // Keeps the app's own files on the phone so it opens fast (and without internet).
 // Songs and pictures are not cached here (Firestore keeps the song list offline itself).
-const CACHE = 'shironush-v1';
+const CACHE = 'shironush-v2';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'logic.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(

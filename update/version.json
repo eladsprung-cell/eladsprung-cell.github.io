@@ -1,12 +1,15 @@
 {
   "package": "com.elad.shironush",
-  "versionCode": 22,
-  "versionName": "1.0.22",
+  "versionCode": 23,
+  "versionName": "1.0.23",
   "releaseDate": "2026-12-02",
-  "url": "https://github.com/eladsprung-cell/eladsprung-cell.github.io/releases/download/v1.0.22/shironush-1.0.22.apk",
+  "url": "https://github.com/eladsprung-cell/eladsprung-cell.github.io/releases/download/v1.0.23/shironush-1.0.23.apk",
   "size": 5694564,
-  "sha256": "0949526bf6b917405239258a2734c48ba045e8ba25c5aaffe60e435b2c9da242",
+  "sha256": "b23aa0cf3ce6ed452aa24a5e20c520468b6440960652df92e861fa3a601035ac",
   "whatsNew": [
-    "שיפורים ותיקונים קטנים"
+    "עדכונים מתוך האפליקציה: הורדה והתקנה בלחיצה, בלי לשלוח קבצים בוואטסאפ",
+    "מסך \"גרסה חדשה\" עם רשימת מה חדש וגודל ההורדה",
+    "כפתור \"בדיקת עדכונים\" בלשונית \"אני\"",
+    "התראה כשיש גרסה חדשה, עם כפתור \"הורדת העדכון\""
   ]
 }

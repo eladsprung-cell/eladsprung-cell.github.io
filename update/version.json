@@ -1,12 +1,14 @@
 {
   "package": "com.elad.shironush",
-  "versionCode": 24,
-  "versionName": "1.0.24",
-  "releaseDate": "2026-12-02",
-  "url": "https://github.com/eladsprung-cell/eladsprung-cell.github.io/releases/download/v1.0.24/shironush-1.0.24.apk",
-  "size": 5694564,
-  "sha256": "9ee4d5a169cf7c4a7a16640f6f0b7e54b8b0eb0e7da7e6a9d8a1a3be5131e66a",
+  "versionCode": 26,
+  "versionName": "1.0.26",
+  "releaseDate": "2026-12-14",
+  "url": "https://github.com/eladsprung-cell/eladsprung-cell.github.io/releases/download/v1.0.26/shironush-1.0.26.apk",
+  "size": 5710948,
+  "sha256": "7f6fbb562c39aab368223cf5e48ae0d9ee08832b4e0db30e0b4cd944bbdaad8a",
   "whatsNew": [
-    "שיפורים ותיקונים קטנים"
+    "השירים מתנגנים משרת חדש ויציב – בלי השגיאה \"לא ניתן להוריד את השיר\"",
+    "הודעת שגיאה ברורה יותר כשאי אפשר להוריד שיר",
+    "למנהלים: מסך \"קבצי שמע\" לחיבור השירים לקבצים החדשים"
   ]
 }
